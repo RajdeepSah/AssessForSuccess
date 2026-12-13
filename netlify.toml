@@ -17,25 +17,25 @@
 # ---------------------------------------------------------------- old URLs
 [[redirects]]
   from = "/physical-wellness/*"
-  to = "/behavioral-health/treatment/"
+  to = "/wellness-recovery/treatment/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/social-wellness-healing-arts/*"
-  to = "/behavioral-health/treatment/"
+  to = "/wellness-recovery/treatment/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/spiritual-wellness/*"
-  to = "/behavioral-health/treatment/"
+  to = "/wellness-recovery/treatment/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/mental-health/*"
-  to = "/behavioral-health/"
+  to = "/wellness-recovery/"
   status = 301
   force = true
 

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Callout from '../../components/Callout.astro';
-import Confirm from '../../components/Confirm.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FaqItem from '../../components/FaqItem.astro';
 import Icon from '../../components/Icon.astro';
@@ -12,19 +11,22 @@ import { faqPage, service } from '../../data/schema';
 import { site } from '../../data/site';
 
 const description =
-  'Mental health and substance use assessments for adults and youth in Topeka, KS, including court-ordered assessments for DUI, drug possession, and criminal damage.';
+  'Mental health and substance use assessments for adults and youth in Topeka, KS, in person or by video, including court-ordered DUI assessments.';
 
-const pricingAnswer =
-  'Call for pricing. What you pay on your own can differ from what a court pays under a contract, so we go over pricing with you directly.';
-
-// Only confirmed answers go into structured data.
-const confirmedFaqs = [
+// Every answer here is confirmed by the client, so all of them go into structured data.
+const faqs = [
   {
     q: 'Can I get a court-ordered assessment here?',
     a: 'Yes. We provide court-ordered assessments for DUI, drug possession, and criminal damage cases.',
   },
-  { q: 'Do you assess young people?', a: 'Yes. Our behavioral health services are for adults and youth.' },
-  { q: 'How much does an assessment cost?', a: pricingAnswer },
+  { q: 'How long does an assessment take?', a: 'About an hour, and no more than two, depending on your history.' },
+  { q: 'Can I do my assessment by video?', a: 'Yes. You can complete your assessment in person or by video.' },
+  { q: 'What should I bring?', a: 'Bring or show a photo ID, and any court documents you have.' },
+  { q: 'Do you assess young people?', a: 'Yes. We see both adults and youth.' },
+  {
+    q: 'How much does an assessment cost?',
+    a: 'Call for pricing. What you pay on your own can differ from what a court pays under a contract, so we go over pricing with you directly. A partial payment secures your appointment time.',
+  },
 ];
 
 const types = [
@@ -42,16 +44,19 @@ const types = [
   title="DUI, Court-Ordered & Mental Health Assessments in Topeka"
   description={description}
   breadcrumbs={[
-    { label: 'Behavioral Health Care', href: '/behavioral-health/' },
-    { label: 'Assessments', href: '/behavioral-health/assessments/' },
+    { label: 'Wellness & Recovery', href: '/wellness-recovery/' },
+    { label: 'Assessments', href: '/wellness-recovery/assessments/' },
   ]}
-  jsonLd={[service('Mental health and substance use assessments', description, '/behavioral-health/assessments/'), faqPage(confirmedFaqs)]}
+  jsonLd={[service('Mental health and substance use assessments', description, '/wellness-recovery/assessments/'), faqPage(faqs)]}
 >
-  <PageHeader title="Assessments" eyebrow="Behavioral Health Care" crumbs={[{ label: 'Behavioral Health Care', href: '/behavioral-health/' }]}>
-    <p slot="lead">Mental health and substance use assessments for adults and youth, including court-ordered assessments.</p>
+  <PageHeader title="Assessments" eyebrow="Wellness & Recovery" crumbs={[{ label: 'Wellness & Recovery', href: '/wellness-recovery/' }]}>
+    <p slot="lead">
+      Mental health and substance use assessments for adults and youth, including court-ordered assessments. Meet with us in person or by
+      video.
+    </p>
     <Fragment slot="actions">
       <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call to schedule</a>
-      <a class="btn btn--secondary" href="/referrals/">For courts</a>
+      <a class="btn btn--secondary" href={site.bookingUrl}><Icon name="CalendarCheck" size={20} /> Book online</a>
     </Fragment>
   </PageHeader>
 
@@ -83,17 +88,23 @@ const types = [
       </div>
       <Steps layout="column">
         <Step title="Call or get referred">
-          <p>Call <a href={site.phone.href}>{site.phone.display}</a> to schedule, or your court can refer you.</p>
+          <p>
+            Call <a href={site.phone.href}>{site.phone.display}</a>, <a href={site.bookingUrl}>book online</a>, or have your court refer
+            you. We schedule your appointment the same day you reach out, and a partial payment secures your appointment time.
+          </p>
         </Step>
         <Step title="Your assessment appointment">
-          <p><Confirm note="Assessment length, format (in person or telehealth), and what it covers" /></p>
+          <p>Plan on about an hour, and no more than two, depending on your history. You can meet with us in person or by video.</p>
         </Step>
         <Step title="Your recommendation">
           <p>Depending on the assessment, we may recommend treatment, education, or both.</p>
         </Step>
         <Step title="Next steps">
           <p>You can do the recommended treatment or education here.</p>
-          <p><Confirm note="How assessment results reach the court, and which signed releases are needed" /></p>
+          <p>
+            If your assessment needs to go to a court or agency, you sign a written consent for release of information, and we send it
+            there by email or fax.
+          </p>
         </Step>
       </Steps>
     </div>
@@ -103,11 +114,11 @@ const types = [
     <div class="container grid grid--2">
       <Callout icon="FileText" tone="neutral">
         <p><strong>What to bring</strong></p>
-        <p><Confirm note="What to bring to an assessment (for example, photo ID or court paperwork)" /></p>
+        <p>Bring or show a photo ID, and any court documents you have.</p>
       </Callout>
       <Callout icon="Scale">
         <p><strong>Referring someone from a court?</strong></p>
-        <p>Courts, including juvenile court, can refer adults and young people for assessments.</p>
+        <p>All courts and agencies in Kansas, including juvenile court, are welcome to refer adults and young people for assessments.</p>
         <p><a class="link-arrow" href="/referrals/">How referrals work <Icon name="ArrowRight" size={18} /></a></p>
       </Callout>
     </div>
@@ -118,15 +129,12 @@ const types = [
       <h2 id="faq-title">Questions</h2>
       <div>
         {
-          confirmedFaqs.map((f) => (
+          faqs.map((f) => (
             <FaqItem q={f.q}>
               <p>{f.a}</p>
             </FaqItem>
           ))
         }
-        <FaqItem q="How long does an assessment take?">
-          <p><Confirm note="Typical assessment length" /></p>
-        </FaqItem>
       </div>
     </div>
   </section>

@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Callout from '../../components/Callout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import LevelCard from '../../components/LevelCard.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import WholePerson from '../../components/WholePerson.astro';
+import { service } from '../../data/schema';
+import { site } from '../../data/site';
+
+const description =
+  'Individual and group therapy for mental health and substance use disorders in Topeka, KS: Level I outpatient and Level II intensive outpatient care.';
+---
+
+<Base
+  title="Mental Health & Substance Use Treatment in Topeka"
+  description={description}
+  breadcrumbs={[
+    { label: 'Wellness & Recovery', href: '/wellness-recovery/' },
+    { label: 'Treatment', href: '/wellness-recovery/treatment/' },
+  ]}
+  jsonLd={[service('Mental health and substance use disorder treatment: individual and group therapy', description, '/wellness-recovery/treatment/')]}
+>
+  <PageHeader title="Treatment" eyebrow="Wellness & Recovery" crumbs={[{ label: 'Wellness & Recovery', href: '/wellness-recovery/' }]}>
+    <p slot="lead">
+      Individual and group therapy for mental health and substance use disorders, built around the whole person. It's a good fit if you
+      have a dual diagnosis: both at once.
+    </p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
+      <a class="btn btn--secondary" href="#levels">Levels of care</a>
+    </Fragment>
+  </PageHeader>
+
+  <section class="section" aria-labelledby="therapy-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="therapy-title">Individual and group therapy</h2>
+      </div>
+      <div class="grid grid--2">
+        <div class="card">
+          <span class="icon-tile"><Icon name="MessageCircle" size={24} /></span>
+          <h3>Individual therapy</h3>
+          <p>One-on-one sessions with a counselor, scheduled when it's convenient for you.</p>
+          <p class="muted small">Sessions typically last about an hour.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><Icon name="Users" size={24} /></span>
+          <h3>Group therapy</h3>
+          <p>A comfortable small group, usually no more than 10 people, led by a counselor. There are several group options to choose from.</p>
+          <p class="muted small">Sessions typically last about an hour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="levels" aria-labelledby="levels-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="levels-title">Levels of care, in plain language</h2>
+        <p class="lead">
+          Your assessment helps decide how much support to start with. Treatment is offered at Level I and Level II. Here's what each
+          level means for your week.
+        </p>
+      </div>
+      <div class="grid grid--3">
+        <LevelCard level="Level 0.5" name="Early intervention" intensity={1}>
+          <p>
+            Education for people who may be at risk but may not need full treatment. Our{' '}
+            <a href="/wellness-recovery/education/">alcohol and drug education</a> can be used at this level.
+          </p>
+          <Fragment slot="often">8 hours of education in total</Fragment>
+        </LevelCard>
+        <LevelCard level="Level I" name="Outpatient" intensity={2}>
+          <p>Regular counseling sessions (individual, group, or both) while you keep up with work, school, and home.</p>
+          <Fragment slot="often">1 to 8 hours a week</Fragment>
+        </LevelCard>
+        <LevelCard level="Level II" name="Intensive outpatient" intensity={3}>
+          <p>More treatment time each week for people who need more structure and support, while still living at home.</p>
+          <Fragment slot="often">9 to 15 hours a week</Fragment>
+        </LevelCard>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="whole-person" aria-labelledby="whole-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="whole-title">Caring for the whole person</h2>
+        <p class="lead">
+          We treat mental health and substance use disorders with a holistic approach: physical, mental, social, and spiritual wellness.
+        </p>
+      </div>
+      <WholePerson />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Getting started">
+    <div class="container">
+      <Callout icon="ClipboardCheck">
+        <p><strong>Getting started</strong></p>
+        <p>
+          Your assessment helps decide which level of care fits. <a href="/wellness-recovery/assessments/">Learn about assessments</a>,
+          or call <a href={site.phone.href}>{site.phone.display}</a>.
+        </p>
+      </Callout>
+    </div>
+  </section>
+
+  <CtaBand title="Talk with us about treatment" />
+</Base>

@@ -22,9 +22,12 @@ const { title = 'Questions? Give us a call.' } = Astro.props;
       }
       <p class="cta-hours"><Icon name="Clock" size={18} /> {site.hours.days}, {site.hours.time} ({site.hours.zone})</p>
     </div>
-    <div class="btn-row">
-      <a class="btn btn--light" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
-      <a class="btn btn--outline-light" href="/contact/#message">Send a message</a>
+    <div class="cta-actions">
+      <div class="btn-row">
+        <a class="btn btn--light" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
+        <a class="btn btn--outline-light" href={site.bookingUrl}><Icon name="CalendarCheck" size={20} /> Book online</a>
+      </div>
+      <p class="cta-alt">Prefer to write? <a href="/contact/#message">Send a message</a></p>
     </div>
   </div>
 </section>
@@ -59,6 +62,17 @@ const { title = 'Questions? Give us a call.' } = Astro.props;
     margin: 0;
     font-size: var(--step--1);
     color: #dccbe5;
+  }
+
+  .cta-alt {
+    margin: 0.85rem 0 0;
+    font-size: var(--step--1);
+    color: #dccbe5;
+  }
+
+  .cta-alt a {
+    color: var(--white);
+    font-weight: 700;
   }
 
   :global(.cta-band) :focus-visible {

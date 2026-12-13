@@ -11,8 +11,10 @@ for (const route of routes) {
     test(`${route} @ ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
-      // Scroll through the page so lazy-loaded images are in the screenshot.
+      // Scroll through the page so lazy-loaded images are in the screenshot. Smooth scrolling is turned off
+      // first, or the capture can happen mid-scroll with the sticky header drawn over the page.
       await page.evaluate(async () => {
+        document.documentElement.style.scrollBehavior = 'auto';
         for (let y = 0; y < document.body.scrollHeight; y += 600) {
           window.scrollTo(0, y);
           await new Promise((r) => setTimeout(r, 60));

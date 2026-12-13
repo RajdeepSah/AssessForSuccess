@@ -4,14 +4,14 @@ export interface NavLink {
   children?: NavLink[];
 }
 
-export const bhcLinks: NavLink[] = [
-  { href: '/behavioral-health/assessments/', label: 'Assessments' },
-  { href: '/behavioral-health/treatment/', label: 'Treatment' },
-  { href: '/behavioral-health/education/', label: 'Education' },
+export const recoveryLinks: NavLink[] = [
+  { href: '/wellness-recovery/assessments/', label: 'Assessments' },
+  { href: '/wellness-recovery/treatment/', label: 'Treatment' },
+  { href: '/wellness-recovery/education/', label: 'Education' },
 ];
 
 export const mainNav: NavLink[] = [
-  { href: '/behavioral-health/', label: 'Behavioral Health Care', children: bhcLinks },
+  { href: '/wellness-recovery/', label: 'Wellness & Recovery', children: recoveryLinks },
   { href: '/sports/', label: 'A4S Sports' },
   { href: '/referrals/', label: 'Courts & Referrals' },
   { href: '/about/', label: 'About' },

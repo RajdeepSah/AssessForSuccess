@@ -1,12 +1,16 @@
 ---
-// One level of care, with a simple 3-step intensity meter that reads even before hours are confirmed.
+// One level of care: a 3-step intensity meter, the level code courts use (e.g. "Level I"), and the time it takes.
 interface Props {
   name: string;
+  /** Level code, e.g. "Level 0.5", "Level I". */
+  level?: string;
   intensity: 1 | 2 | 3;
+  /** Label for the time row. */
+  timeLabel?: string;
 }
 
-const { name, intensity } = Astro.props;
-const words = { 1: 'lightest', 2: 'moderate', 3: 'most' } as const;
+const { name, level, intensity, timeLabel = 'Time' } = Astro.props;
+const words = { 1: 'Lightest', 2: 'Moderate', 3: 'Most intensive' } as const;
 ---
 
 <article class="card level">
@@ -14,12 +18,13 @@ const words = { 1: 'lightest', 2: 'moderate', 3: 'most' } as const;
     {[1, 2, 3].map((n) => <span class:list={['dot', { on: n <= intensity }]} />)}
   </div>
   <p class="meter-label">
-    <span class="visually-hidden">Intensity: {intensity} of 3, </span>{words[intensity]} time each week
+    {level && <span class="level-code">{level}</span>}
+    <span><span class="visually-hidden">Intensity {intensity} of 3: </span>{words[intensity]}</span>
   </p>
   <h3>{name}</h3>
   <div class="level-desc"><slot /></div>
   <dl class="level-often">
-    <dt>How often</dt>
+    <dt>{timeLabel}</dt>
     <dd><slot name="often" /></dd>
   </dl>
 </article>
@@ -47,12 +52,25 @@ const words = { 1: 'lightest', 2: 'moderate', 3: 'most' } as const;
   }
 
   .meter-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
     margin: 0 0 1rem;
     font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  .level-code {
+    color: var(--plum-700);
+  }
+
+  .level-code + span::before {
+    content: '·';
+    content: '·' / '';
+    margin-right: 0.6rem;
   }
 
   h3 {
@@ -82,5 +100,6 @@ const words = { 1: 'lightest', 2: 'moderate', 3: 'most' } as const;
 
   dd {
     margin: 0.2rem 0 0;
+    font-weight: 650;
   }
 </style>

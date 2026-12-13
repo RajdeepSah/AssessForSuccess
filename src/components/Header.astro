@@ -10,9 +10,9 @@ const isPage = (href: string) => path === href;
 const inSection = (href: string) => href !== '/' && path.startsWith(href);
 
 const subBlurbs: Record<string, string> = {
-  '/behavioral-health/assessments/': 'Mental health, substance use, court-ordered',
-  '/behavioral-health/treatment/': 'Individual and group therapy',
-  '/behavioral-health/education/': 'Alcohol and drug, anger',
+  '/wellness-recovery/assessments/': 'Mental health, substance use, court-ordered',
+  '/wellness-recovery/treatment/': 'Individual and group therapy',
+  '/wellness-recovery/education/': 'Alcohol and drug, anger management',
 };
 ---
 
@@ -47,14 +47,14 @@ const subBlurbs: Record<string, string> = {
                       class="sub-toggle"
                       type="button"
                       aria-expanded="false"
-                      aria-controls="sub-bhc"
+                      aria-controls="sub-recovery"
                       data-sub-toggle
                     >
                       <span class="visually-hidden">{item.label} pages</span>
                       <Icon name="ChevronDown" size={18} />
                     </button>
                   </div>
-                  <ul class="sub" id="sub-bhc" role="list">
+                  <ul class="sub" id="sub-recovery" role="list">
                     {item.children.map((child) => (
                       <li>
                         <a href={child.href} aria-current={isPage(child.href) ? 'page' : undefined}>
@@ -83,6 +83,9 @@ const subBlurbs: Record<string, string> = {
         <div class="panel-extra">
           <a class="btn btn--primary" href={site.phone.href}>
             <Icon name="Phone" size={20} /> Call {site.phone.display}
+          </a>
+          <a class="btn btn--secondary" href={site.bookingUrl}>
+            <Icon name="CalendarCheck" size={20} /> Book online
           </a>
           <p class="small muted">{site.hours.short} · {site.hours.zone}</p>
         </div>

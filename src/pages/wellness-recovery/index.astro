@@ -6,24 +6,27 @@ import Icon from '../../components/Icon.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { service } from '../../data/schema';
-import { bhcServices } from '../../data/services';
+import { recoveryServices } from '../../data/services';
 import { site } from '../../data/site';
 
 const description =
-  'Assessments, treatment for substance use disorders, and alcohol, drug, and anger education for adults and youth in Topeka, Kansas.';
+  'Assessments, treatment for mental health and substance use disorders, alcohol and drug education, and anger management for adults and youth in Topeka, KS.';
 ---
 
 <Base
-  title="Behavioral Health Care for Adults & Youth in Topeka"
+  title="Wellness & Recovery for Adults and Youth in Topeka"
   description={description}
-  breadcrumbs={[{ label: 'Behavioral Health Care', href: '/behavioral-health/' }]}
-  jsonLd={[service('Behavioral health care', description, '/behavioral-health/')]}
+  breadcrumbs={[{ label: 'Wellness & Recovery', href: '/wellness-recovery/' }]}
+  jsonLd={[service('Wellness and recovery services', description, '/wellness-recovery/')]}
 >
-  <PageHeader title="Behavioral Health Care" eyebrow="Adults and youth" crumbs={[]}>
-    <p slot="lead">Assessments, treatment, and education for adults and youth in Topeka.</p>
+  <PageHeader title="Wellness & Recovery" eyebrow="Adults and youth" crumbs={[]}>
+    <p slot="lead">
+      Assessments, treatment, and education for adults and youth in Topeka, with a holistic approach to mental health and substance use
+      disorders.
+    </p>
     <Fragment slot="actions">
       <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
-      <a class="btn btn--secondary" href="/referrals/">For courts and referral partners</a>
+      <a class="btn btn--secondary" href={site.bookingUrl}><Icon name="CalendarCheck" size={20} /> Book online</a>
     </Fragment>
   </PageHeader>
 
@@ -32,7 +35,7 @@ const description =
       <h2 id="services-title" class="visually-hidden">Our services</h2>
       <div class="grid grid--3">
         {
-          bhcServices.map((s) => (
+          recoveryServices.map((s) => (
             <ServiceCard title={s.title} href={s.href} icon={s.icon} headingLevel="h3">
               <p>{s.summary}</p>
             </ServiceCard>
@@ -46,12 +49,12 @@ const description =
     <div class="container grid grid--2">
       <Callout icon="Scale">
         <p><strong>Referred by a court?</strong></p>
-        <p>We work with courts, including juvenile court. Courts can refer adults and young people for assessments, treatment, and education.</p>
+        <p>All courts and agencies in Kansas are welcome to refer adults and young people for assessments, treatment, and education.</p>
         <p><a class="link-arrow" href="/referrals/">For courts and referral partners <Icon name="ArrowRight" size={18} /></a></p>
       </Callout>
       <Callout icon="HeartHandshake" tone="neutral">
         <p><strong>Looking for help for your child?</strong></p>
-        <p>Behavioral Health Care is for adults and youth. Call us and we'll talk through the next step.</p>
+        <p>Our services are for adults and youth. Call us and we'll talk through the next step.</p>
         <p><a class="link-arrow" href={site.phone.href}>Call {site.phone.display} <Icon name="ArrowRight" size={18} /></a></p>
       </Callout>
     </div>
@@ -65,8 +68,8 @@ const description =
       <div class="prose">
         <p class="lead">Call for pricing.</p>
         <p>
-          What you pay on your own can differ from what a court pays under a contract, so we go over pricing with you directly. Call
-          {' '}<a href={site.phone.href}>{site.phone.display}</a>.
+          What you pay on your own can differ from what a court pays under a contract, so we go over pricing with you directly. A
+          partial payment secures your appointment time. Call <a href={site.phone.href}>{site.phone.display}</a>.
         </p>
       </div>
     </div>

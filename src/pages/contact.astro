@@ -18,9 +18,10 @@ import { fullAddress, site } from '../data/site';
   jsonLd={[organization()]}
 >
   <PageHeader title="Contact us" crumbs={[]} current="Contact">
-    <p slot="lead">Call us during office hours, or send a message and we'll get back to you.</p>
+    <p slot="lead">Call us during office hours, book online, or send a message and we'll get back to you.</p>
     <Fragment slot="actions">
       <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
+      <a class="btn btn--secondary" href={site.bookingUrl}><Icon name="CalendarCheck" size={20} /> Book online</a>
     </Fragment>
   </PageHeader>
 
@@ -66,6 +67,12 @@ import { fullAddress, site } from '../data/site';
             ]}
           />
           <Field label="Message" name="message" type="textarea" maxlength={1500} />
+          <Field
+            label="Text me appointment reminders and updates at this number."
+            name="sms_consent"
+            type="checkbox"
+            hint="Optional. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. You don't have to agree to texts to receive services."
+          />
           <p class="privacy-note">
             <Icon name="ShieldCheck" size={20} />
             <span>Please don't include health details in this form. We'll talk privately by phone.</span>

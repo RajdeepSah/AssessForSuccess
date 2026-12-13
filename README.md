@@ -1,13 +1,16 @@
 # Assess for Success website
 
-The new website for Assess for Success (Topeka, KS): Behavioral Health Care for adults and youth, and A4S Sports for youth.
+The new website for Assess for Success (Topeka, KS): Wellness & Recovery for adults and youth, and A4S Sports for youth in grades 3–8.
 It's a static [Astro](https://astro.build) site, meant to be hosted on Netlify.
 
 ## Content rules (read this first)
 
-- Content may only come from four sources: the client conversation, the whiteboard, the contact details from the old site, and answers the client has confirmed.
+- Content may only come from four sources: the client conversation, the whiteboard, the contact details from the old site, and answers the client has confirmed (the written checklist answers of Dec 13, 2026).
   Never add services, credentials, insurance information, prices, ages, schedules or session lengths that the client hasn't confirmed.
 - Pricing is always "Call for pricing". What someone pays on their own can differ from what a court pays under a contract.
+- Call the clinical side **Wellness & Recovery**, not "Behavioral Health Care" (client's request).
+- Keep the focus on the business: no owner name, photo or bio anywhere on the site (client's request).
+- Don't mention insurance (the client's choice).
 - Wrap anything unconfirmed in `<Confirm note="…">` (`src/components/Confirm.astro`).
   - Preview builds show it as a yellow chip.
   - `npm run build:prod` fails while any remain.
@@ -34,8 +37,8 @@ The tests use the installed Google Chrome (`channel: 'chrome'`), so no browser d
 ## Where things live
 
 ```
-src/data/site.ts        Name, address, phone, fax, email, hours: the single source for pages and structured data
-src/data/services.ts    Behavioral Health Care service summaries
+src/data/site.ts        Name, address, phone, fax, email, hours, booking link, licensing: the single source for pages and structured data
+src/data/services.ts    Wellness & Recovery service summaries
 src/data/sports.ts      Sports, programs, and `seasons` (empty, so "Coming up" stays hidden until real dates exist)
 src/data/schema.ts      schema.org JSON-LD builders
 src/components/         Header, Footer, PageHeader, cards, Steps, LevelCard, WholePerson, FAQ, forms…
@@ -50,7 +53,7 @@ tests/                  Playwright tests
 
 ### Sitemap
 
-`/`, `/behavioral-health/` (+ `assessments/`, `treatment/`, `education/`), `/referrals/`, `/sports/`, `/sports/register/`,
+`/`, `/wellness-recovery/` (+ `assessments/`, `treatment/`, `education/`), `/referrals/`, `/sports/`, `/sports/register/`,
 `/about/`, `/contact/`, `/privacy/`, `/accessibility/`, `/thank-you/` (noindex) and `404`.
 301 redirects for the old site's URLs are in `netlify.toml`.
 
@@ -58,6 +61,11 @@ tests/                  Playwright tests
 
 Three Netlify Forms: `contact`, `referral-inquiry` and `sports-registration`. All three use a honeypot field instead of a CAPTCHA, and successful submissions land on `/thank-you/`.
 The forms intentionally don't ask for health details, case numbers or children's birth dates, because Netlify Forms isn't meant for protected health information.
+The contact form has an optional, unchecked text-message opt-in for appointment reminders; its terms are on the privacy page (`/privacy/#text-messages`).
+
+## Online booking
+
+"Book online" buttons link to `calendly.com/a4stopeka` (set in `src/data/site.ts`). The page is linked rather than embedded, so no third-party script loads and the Content-Security-Policy doesn't need to change.
 After the first deploy, open **Netlify → Forms → Form notifications** and set the notification email to `emailus@a4stopeka.com`.
 
 ## Logo
@@ -66,7 +74,7 @@ The old site only had a 108×60 px logo, so the logo was rebuilt from two source
 - the monogram comes from the old site's vector trace (`design/legacy-site-assets/safari-pinned-tab.svg`)
 - the wordmark is set in Roboto Condensed, the closest match by pixel comparison
 
-It's a faithful stand-in. **Ask the client (or Rapid Rabbit Software, who built the old site) for the original vector file.** If you get it, replace the files in `src/assets/brand/` and update `scripts/build-brand.mjs`.
+The client confirmed (Dec 2026) that there is no other logo file, so this rebuild is the logo. If an original vector ever turns up, replace the files in `src/assets/brand/` and update `scripts/build-brand.mjs`.
 
 ## Deploying
 

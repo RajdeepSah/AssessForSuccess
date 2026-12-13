@@ -1,9 +1,9 @@
 export const routes = [
   '/',
-  '/behavioral-health/',
-  '/behavioral-health/assessments/',
-  '/behavioral-health/treatment/',
-  '/behavioral-health/education/',
+  '/wellness-recovery/',
+  '/wellness-recovery/assessments/',
+  '/wellness-recovery/treatment/',
+  '/wellness-recovery/education/',
   '/referrals/',
   '/sports/',
   '/sports/register/',

@@ -10,26 +10,26 @@ import { site } from '../data/site';
 
 const paths = [
   {
-    tone: 'bhc',
+    tone: 'recovery',
     audience: 'Adults & Youth',
-    title: 'Behavioral Health Care',
-    href: '/behavioral-health/',
+    title: 'Wellness & Recovery',
+    href: '/wellness-recovery/',
     icon: 'HeartHandshake',
-    text: 'Assessments, treatment for substance use disorders, and alcohol, drug, and anger education.',
+    text: 'Assessments, treatment for mental health and substance use disorders, alcohol and drug education, and anger management.',
     links: [
-      { href: '/behavioral-health/assessments/', label: 'Assessments' },
-      { href: '/behavioral-health/treatment/', label: 'Treatment' },
-      { href: '/behavioral-health/education/', label: 'Education' },
+      { href: '/wellness-recovery/assessments/', label: 'Assessments' },
+      { href: '/wellness-recovery/treatment/', label: 'Treatment' },
+      { href: '/wellness-recovery/education/', label: 'Education' },
     ],
-    cta: 'Explore Behavioral Health Care',
+    cta: 'Explore Wellness & Recovery',
   },
   {
     tone: 'sports',
-    audience: 'Youth',
+    audience: 'Grades 3–8',
     title: 'A4S Sports',
     href: '/sports/',
     icon: 'Trophy',
-    text: 'Sign your child up for a team, register for one-on-one skills training, or learn about mentoring.',
+    text: 'Sign your child up for a team, one-on-one training, or mentoring. Mental performance training is included.',
     links: [
       { href: '/sports/#teams', label: 'Teams' },
       { href: '/sports/#training', label: 'Training' },
@@ -43,30 +43,30 @@ const paths = [
 <Base
   title="Assess for Success: Assessments & Treatment in Topeka, KS"
   fullTitle
-  description="Mental health and substance use assessments, treatment, and education for adults and youth in Topeka, KS, including court-ordered DUI assessments."
+  description="A wellness and recovery center in Topeka, KS: mental health and substance use assessments, treatment, and education for adults and youth."
   jsonLd={[organization()]}
 >
   <section class="hero">
     <Monogram class="hero-mark" />
     <div class="container hero-inner">
-      <p class="eyebrow">Topeka, Kansas · Adults and youth</p>
+      <p class="eyebrow">Wellness &amp; Recovery Center · Topeka, Kansas</p>
       <h1>Assess for Success</h1>
       <p class="hero-lead">
-        Mental health and substance use assessments, treatment, and education, including court-ordered assessments for DUI, drug
-        possession, and criminal damage cases.
+        Mental health and substance use assessments, treatment, and education for adults and youth, including court-ordered
+        assessments for DUI, drug possession, and criminal damage cases.
       </p>
 
       <div class="referral">
         <span class="referral-icon"><Icon name="Scale" size={22} /></span>
         <p>
-          <strong>Courts, including juvenile court, can refer young people and adults to us for an assessment.</strong>
+          <strong>All Kansas courts and agencies, including juvenile court, are welcome to refer young people and adults to us.</strong>
           <a class="link-arrow" href="/referrals/">How referrals work <Icon name="ArrowRight" size={18} /></a>
         </p>
       </div>
 
       <div class="btn-row">
         <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
-        <a class="btn btn--secondary" href="/contact/#message">Send a message</a>
+        <a class="btn btn--secondary" href={site.bookingUrl}><Icon name="CalendarCheck" size={20} /> Book online</a>
       </div>
     </div>
   </section>
@@ -104,21 +104,35 @@ const paths = [
           ))
         }
       </div>
+      <ul class="trust" role="list">
+        <li>
+          <Icon name="ShieldCheck" size={20} />
+          <span>Licensed by <abbr title={site.licensing.body}>{site.licensing.abbr}</abbr></span>
+        </li>
+        <li><Icon name="History" size={20} /> <span>Serving the community since {site.servingSince}</span></li>
+        <li><Icon name="CalendarClock" size={20} /> <span>Appointments scheduled the same day you reach out</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="section how" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Behavioral Health Care</p>
+        <p class="eyebrow">Wellness &amp; Recovery</p>
         <h2 id="how-title">How it works</h2>
       </div>
       <Steps>
         <Step title="Call us or get referred">
-          <p>Call us, for yourself or your child, or get referred by a court.</p>
+          <p>
+            Call or book online, for yourself or your child, or get referred by a court or agency. We schedule your appointment the same
+            day you reach out.
+          </p>
         </Step>
         <Step title="Complete an assessment">
-          <p>Meet with us for a mental health or substance use assessment.</p>
+          <p>
+            Meet with us in person or by video for a mental health or substance use assessment. It takes about an hour, and no more than
+            two, depending on your history.
+          </p>
         </Step>
         <Step title="Get your recommendation">
           <p>Depending on your assessment, we may recommend treatment, education, or both. We offer both here.</p>
@@ -132,8 +146,10 @@ const paths = [
       <WholePerson variant="compact" />
       <div>
         <h2 id="whole-title">We look at the whole person.</h2>
-        <p class="lead">In counseling, we consider your physical, mental, social, and spiritual well-being.</p>
-        <a class="link-arrow" href="/behavioral-health/treatment/#whole-person">How we approach treatment <Icon name="ArrowRight" size={18} /></a>
+        <p class="lead">
+          We treat mental health and substance use disorders with a holistic approach: physical, mental, social, and spiritual wellness.
+        </p>
+        <a class="link-arrow" href="/wellness-recovery/treatment/#whole-person">How we approach treatment <Icon name="ArrowRight" size={18} /></a>
       </div>
     </div>
   </section>
@@ -144,7 +160,7 @@ const paths = [
         <h2 id="visit-title">Visit or call</h2>
         <p class="lead">
           Call for pricing. What you pay on your own can differ from what a court pays under a contract, so we go over pricing with
-          you directly.
+          you directly. A partial payment secures your appointment time.
         </p>
       </div>
       <div class="grid grid--3 visit-grid">
@@ -162,9 +178,10 @@ const paths = [
         </div>
         <div class="card">
           <span class="icon-tile"><Icon name="Phone" size={24} /></span>
-          <h3>Phone</h3>
+          <h3>Call or book</h3>
           <p><a class="phone-big" href={site.phone.href}>{site.phone.display}</a></p>
           <p class="small muted">Fax {site.fax.display}</p>
+          <a class="link-arrow" href={site.bookingUrl}>Book online <Icon name="ArrowRight" size={18} /></a>
         </div>
       </div>
     </div>
@@ -238,6 +255,33 @@ const paths = [
     border-radius: 50%;
     background: var(--plum-700);
     color: var(--white);
+  }
+
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 650;
+  }
+
+  .trust li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .trust :global(.icon) {
+    flex-shrink: 0;
+    color: var(--plum-700);
+  }
+
+  .trust abbr {
+    text-decoration-color: var(--plum-200);
   }
 
   /* ---- the two paths */

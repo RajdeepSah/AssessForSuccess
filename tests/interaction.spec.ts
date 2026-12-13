@@ -30,11 +30,11 @@ test.describe('navigation', () => {
   test('desktop submenu opens with the keyboard and closes with Escape', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const subToggle = page.getByRole('button', { name: 'Behavioral Health Care pages' });
+    const subToggle = page.getByRole('button', { name: 'Wellness & Recovery pages' });
     await subToggle.focus();
     await page.keyboard.press('Enter');
     await expect(subToggle).toHaveAttribute('aria-expanded', 'true');
-    const link = page.locator('#sub-bhc').getByRole('link', { name: /Treatment/ });
+    const link = page.locator('#sub-recovery').getByRole('link', { name: /Treatment/ });
     await expect(link).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(subToggle).toHaveAttribute('aria-expanded', 'false');
@@ -44,9 +44,14 @@ test.describe('navigation', () => {
   test('homepage tells courts they can refer, above the fold', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/');
-    const callout = page.getByText('Courts, including juvenile court, can refer young people and adults to us for an assessment.');
+    const callout = page.getByText('All Kansas courts and agencies, including juvenile court, are welcome to refer young people and adults to us.');
     await expect(callout).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'Behavioral Health Care', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Wellness & Recovery', exact: true }).first()).toBeVisible();
+  });
+
+  test('online booking links to the Calendly page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Book online' }).first()).toHaveAttribute('href', 'https://calendly.com/a4stopeka');
   });
 });
 

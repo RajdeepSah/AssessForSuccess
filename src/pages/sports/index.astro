@@ -2,32 +2,25 @@
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Callout from '../../components/Callout.astro';
-import Confirm from '../../components/Confirm.astro';
 import FaqItem from '../../components/FaqItem.astro';
 import Icon from '../../components/Icon.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import heroImage from '../../assets/sports/gym-hero.jpg';
-import { ORG_ID } from '../../data/schema';
 import { site } from '../../data/site';
-import { programs, seasons, sports } from '../../data/sports';
+import { grades, programs, seasons, sports } from '../../data/sports';
 
 const description =
-  'A4S Sports: youth teams, one-on-one skills training, and mentoring from Assess for Success in Topeka. Sports may include flag football, basketball, volleyball, and soccer.';
+  'A4S Sports in Topeka: teams, training, and mentoring for grades 3–8, with basketball, volleyball, football, soccer, baseball, softball, and camps.';
 
+// No parentOrganization: the client says Assess For Success LLC and Assess For Success (A4S) are separate entities.
 const sportsOrg = {
   '@context': 'https://schema.org',
   '@type': 'SportsOrganization',
   name: 'A4S Sports',
   url: `${site.url}/sports/`,
-  description: 'Youth sports, one-on-one skills training, and mentoring from Assess for Success.',
-  parentOrganization: { '@id': ORG_ID },
+  description: 'Youth sports for grades 3–8 in Topeka, Kansas: teams, one-on-one training, mentoring, and mental performance training.',
+  sport: ['Basketball', 'Volleyball', 'Football', 'Flag football', 'Soccer', 'Baseball', 'Softball'],
   telephone: site.phone.schema,
-};
-
-const programDetails: Record<string, { label: string; note: string }> = {
-  team: { label: 'Ages and seasons', note: 'Team age groups and seasons' },
-  training: { label: 'Sports and skills', note: 'Which sports and skills one-on-one training covers, and who trains' },
-  mentoring: { label: 'What mentoring involves', note: 'What A4S mentoring involves (format, ages, how often)' },
 };
 ---
 
@@ -41,8 +34,10 @@ const programDetails: Record<string, { label: string; note: string }> = {
   jsonLd={[sportsOrg]}
   theme="sports"
 >
-  <PageHeader title="A4S Sports" eyebrow="Youth" crumbs={[]} variant="sports">
-    <p slot="lead">Youth sports from Assess for Success: team play, one-on-one skills training, and mentoring.</p>
+  <PageHeader title="A4S Sports" eyebrow={`Youth · ${grades}`} crumbs={[]} variant="sports">
+    <p slot="lead">
+      Youth sports from Assess for Success: teams, one-on-one training, and mentoring, with mental performance training included.
+    </p>
     <Fragment slot="actions">
       <a class="btn btn--gold" href="/sports/register/">Register your child <Icon name="ArrowRight" size={20} /></a>
       <a class="btn btn--secondary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
@@ -75,10 +70,8 @@ const programDetails: Record<string, { label: string; note: string }> = {
               <h3>{p.title}</h3>
               <p>{p.summary}</p>
               <dl class="facts">
-                <dt>{programDetails[p.id].label}</dt>
-                <dd>
-                  <Confirm note={programDetails[p.id].note} />
-                </dd>
+                <dt>{p.fact.label}</dt>
+                <dd>{p.fact.value}</dd>
               </dl>
               <a class="btn btn--gold program-cta" href={`/sports/register/?program=${p.id}`}>
                 {p.cta}
@@ -87,6 +80,10 @@ const programDetails: Record<string, { label: string; note: string }> = {
           ))
         }
       </div>
+      <Callout icon="Brain" tone="gold" class="included">
+        <p><strong>Mental performance training is included.</strong></p>
+        <p>Biweekly group discussions on topics related to mental performance.</p>
+      </Callout>
     </div>
   </section>
 
@@ -94,19 +91,30 @@ const programDetails: Record<string, { label: string; note: string }> = {
     <div class="container">
       <div class="section-head">
         <h2 id="sports-title">Sports through the year</h2>
-        <p class="lead">Sports through the year may include flag football, basketball, volleyball, and soccer.</p>
-        <p class="small"><Confirm note="Which sports run in which seasons" /></p>
+        <p class="lead">Typical seasons for each sport. Call to ask what's starting next.</p>
       </div>
       <ul class="grid grid--4 sport-tiles" role="list">
         {
           sports.map((s) => (
             <li class="sport-tile">
               <Picture src={s.image} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(min-width: 64em) 270px, (min-width: 40em) 45vw, 100vw" alt="" />
-              <h3>{s.name}</h3>
+              <div class="sport-body">
+                <h3>{s.name}</h3>
+                <p class="sport-note">{s.note}</p>
+                <ul class="sport-seasons" role="list">
+                  {s.seasons.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))
         }
       </ul>
+      <p class="seasonal">
+        <Icon name="CalendarCheck" size={20} />
+        <span>Also offered seasonally: baseball, softball, and sports camps.</span>
+      </p>
     </div>
   </section>
 
@@ -142,10 +150,19 @@ const programDetails: Record<string, { label: string; note: string }> = {
       </div>
       <div>
         <FaqItem q="What ages can join?">
-          <p><Confirm note="Ages for teams, training, and mentoring" /></p>
+          <p>A4S Sports is for grades 3–8. MEGA Soccer leagues are for ages 8–12.</p>
         </FaqItem>
         <FaqItem q="Where do teams practice and play?">
-          <p><Confirm note="Practice and game locations" /></p>
+          <p>
+            Practices are held at local gyms and fields, depending on the sport. Games are held at SportZone and other participating
+            facilities.
+          </p>
+        </FaqItem>
+        <FaqItem q="Who coaches and trains?">
+          <p>Qualified coaches coach teams, and qualified trainers lead training in your child's sport or in speed, strength, and agility.</p>
+        </FaqItem>
+        <FaqItem q="Will you post photos of my child?">
+          <p>Parents sign a photo-consent policy before photos are posted.</p>
         </FaqItem>
         <FaqItem q="How much does it cost?">
           <p>Call for pricing: <a href={site.phone.href}>{site.phone.display}</a>.</p>
@@ -209,6 +226,10 @@ const programDetails: Record<string, { label: string; note: string }> = {
     align-self: flex-start;
   }
 
+  :global(.included) {
+    margin-top: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
   .sport-tiles {
     margin: 0;
     padding: 0;
@@ -228,14 +249,53 @@ const programDetails: Record<string, { label: string; note: string }> = {
     object-fit: cover;
   }
 
+  .sport-body {
+    padding: 0.9rem 1.1rem 1.1rem;
+  }
+
   .sport-tile h3 {
-    margin: 0;
-    padding: 0.9rem 1.1rem;
+    margin: 0 0 0.35rem;
     font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 700;
     letter-spacing: 0.01em;
+    line-height: 1.05;
     text-transform: uppercase;
+  }
+
+  .sport-note {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .sport-seasons {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .sport-seasons li {
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--gold-400);
+  }
+
+  .seasonal {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: 1.5rem 0 0;
+    font-weight: 600;
+  }
+
+  .seasonal :global(.icon) {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: #8a5a00;
   }
 
   .seasons {

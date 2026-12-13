@@ -5,14 +5,18 @@ import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Privacy" description="How the Assess for Success website handles the information you send through its forms." breadcrumbs={[{ label: 'Privacy', href: '/privacy/' }]}>
+<Base
+  title="Privacy"
+  description="How the Assess for Success website handles the information you send through its forms, online booking, and text messages."
+  breadcrumbs={[{ label: 'Privacy', href: '/privacy/' }]}
+>
   <PageHeader title="Privacy" crumbs={[]}>
     <p slot="lead">How this website handles the information you send us.</p>
   </PageHeader>
 
   <section class="section">
     <div class="container prose">
-      <p><Confirm note="Client reviews and approves this privacy wording" /></p>
+      <p><Confirm note="Client reviews and approves this privacy page, including the online booking and text-message sections" /></p>
 
       <h2>Information you send us</h2>
       <p>
@@ -24,14 +28,31 @@ import { site } from '../data/site';
         through the website. We'll talk about your situation privately by phone or in person.
       </p>
 
+      <h2>Online booking</h2>
+      <p>
+        Online booking is handled by Calendly. When you book an appointment online, Calendly receives the details you enter and handles
+        them under its own privacy policy.
+      </p>
+
       <h2>Cookies and tracking</h2>
       <p>This website doesn't use advertising trackers, and it doesn't use cookies to track you.</p>
 
-      <h2>Text messages</h2>
-      <p><Confirm note="Do you text clients? If so, add your text-message consent wording here; if not, remove this section" /></p>
+      <h2 id="text-messages">Text messages</h2>
+      <p>If you agree to receive text messages, for example on our contact form, we'll text you appointment reminders and updates.</p>
+      <ul>
+        <li>Message frequency varies with your appointments.</li>
+        <li>Message and data rates may apply.</li>
+        <li>Reply STOP at any time to stop receiving texts, or HELP for help.</li>
+        <li>You don't have to agree to texts to receive services.</li>
+        <li>We don't sell your phone number, or share it or your consent to receive texts with anyone for their marketing.</li>
+      </ul>
 
-      <h2>Health privacy</h2>
-      <p><Confirm note="If Assess for Success is a HIPAA covered entity, link its Notice of Privacy Practices here" /></p>
+      <h2 id="notice-of-privacy-practices">Notice of Privacy Practices</h2>
+      <p>
+        Assess for Success is a HIPAA covered entity. Our Notice of Privacy Practices explains how we may use and share your health
+        information, and your rights.
+      </p>
+      <p><Confirm note="Add the client's HIPAA Notice of Privacy Practices here (full text, or a link to their PDF)" /></p>
 
       <h2>Questions</h2>
       <p>

@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Callout from '../../components/Callout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { service } from '../../data/schema';
+import { site } from '../../data/site';
+
+const description =
+  '8-hour alcohol and drug education that qualifies as ADIS after a first-time DUI, and anger management, for adults and youth in Topeka, KS.';
+---
+
+<Base
+  title="Alcohol & Drug Education (ADIS) and Anger Management in Topeka"
+  description={description}
+  breadcrumbs={[
+    { label: 'Wellness & Recovery', href: '/wellness-recovery/' },
+    { label: 'Education', href: '/wellness-recovery/education/' },
+  ]}
+  jsonLd={[service('Alcohol and drug education (ADIS); anger management', description, '/wellness-recovery/education/')]}
+>
+  <PageHeader title="Education" eyebrow="Wellness & Recovery" crumbs={[{ label: 'Wellness & Recovery', href: '/wellness-recovery/' }]}>
+    <p slot="lead">Alcohol and drug education, and anger management, for adults and youth.</p>
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call to sign up</a>
+    </Fragment>
+  </PageHeader>
+
+  <section class="section" aria-labelledby="courses-title">
+    <div class="container">
+      <h2 id="courses-title" class="visually-hidden">Courses</h2>
+      <div class="grid grid--2">
+        <article class="card">
+          <span class="icon-tile"><Icon name="BookOpen" size={24} /></span>
+          <h3>Alcohol and drug education</h3>
+          <p>
+            8 hours of education about alcohol and drug use. It qualifies as Alcohol &amp; Drug Information School (ADIS), which is
+            usually required after a first-time DUI.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Length</dt>
+              <dd>8 hours</dd>
+            </div>
+            <div>
+              <dt>Also used as</dt>
+              <dd>A <a href="/wellness-recovery/treatment/#levels">Level 0.5 early intervention</a></dd>
+            </div>
+          </dl>
+        </article>
+        <article class="card">
+          <span class="icon-tile"><Icon name="Flame" size={24} /></span>
+          <h3>Anger management</h3>
+          <p>Anger management for adults and youth. It may be recommended after an assessment.</p>
+          <dl class="facts">
+            <div>
+              <dt>Format</dt>
+              <dd>Offered in 8-hour increments, or hour by hour</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Completion letters">
+    <div class="container">
+      <Callout icon="FileText" tone="neutral">
+        <p><strong>Completion letters</strong></p>
+        <p>
+          When you finish, we release your completion letter to the destination you name on a signed written consent for release of
+          information, such as your court or agency.
+        </p>
+      </Callout>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to sign up?">
+    <p>Call to sign up or ask about the schedule. Call for pricing.</p>
+  </CtaBand>
+</Base>
+
+<style>
+  .facts {
+    display: grid;
+    gap: 0.75rem;
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--plum-700);
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+  }
+</style>

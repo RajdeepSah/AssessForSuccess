@@ -9,12 +9,12 @@ const year = new Date().getFullYear();
 
 const columns = [
   {
-    title: 'Behavioral Health Care',
+    title: 'Wellness & Recovery',
     links: [
-      { href: '/behavioral-health/', label: 'Overview' },
-      { href: '/behavioral-health/assessments/', label: 'Assessments' },
-      { href: '/behavioral-health/treatment/', label: 'Treatment' },
-      { href: '/behavioral-health/education/', label: 'Education' },
+      { href: '/wellness-recovery/', label: 'Overview' },
+      { href: '/wellness-recovery/assessments/', label: 'Assessments' },
+      { href: '/wellness-recovery/treatment/', label: 'Treatment' },
+      { href: '/wellness-recovery/education/', label: 'Education' },
     ],
   },
   {
@@ -43,7 +43,11 @@ const columns = [
   <div class="container footer-grid">
     <div class="footer-brand">
       <img src={logoReversed.src} width={LOGO_SIZE.width} height={LOGO_SIZE.height} alt="Assess for Success" />
-      <p>Assessments, treatment, and education for adults and youth. Youth sports through A4S Sports.</p>
+      <p>A wellness and recovery center for adults and youth. Youth sports through A4S Sports.</p>
+      <p class="footer-license">
+        <Icon name="ShieldCheck" size={18} />
+        <span>Licensed by the {site.licensing.body} ({site.licensing.abbr})</span>
+      </p>
     </div>
 
     <div class="footer-contact">
@@ -96,18 +100,31 @@ const columns = [
   <div class="container">
     <p class="crisis">
       <Icon name="LifeBuoy" size={20} />
+      {/* The {' '} spaces are needed: HTML compression drops a line break that sits next to a tag. */}
       <span>
-        If you or someone else is in danger, call <a href="tel:911">911</a>. For the 988 Suicide &amp; Crisis Lifeline, call or text
-        <a href="tel:988">988</a>.
+        If you or someone else is in danger, call <a href="tel:911">911</a>. For the Suicide &amp; Crisis Lifeline, call or text{' '}
+        <a href="tel:988">988</a>. You can also call{' '}
+        <Confirm
+          note="Astra phone number: the client gave (785) 215-8888, but Astra's published crisis lines are (785) 234-3300 (adults) and (785) 232-5005 (youth). Confirm which to list"
+          >Astra Mental Health &amp; Recovery at <a href="tel:+17852158888">(785) 215-8888</a></Confirm
+        >{' '}
+        or Stormont Vail Behavioral Health Center at <a href="tel:+17852704600">(785) 270-4600</a>.
       </span>
     </p>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom__inner">
-      <p>© {year} <Confirm note="Exact legal business name">Assess For Success, LLC</Confirm></p>
+      <p>
+        © {year}{' '}
+        <Confirm
+          note="Legal name for the footer: Assess For Success LLC and Assess For Success (A4S) are separate entities. Which runs which program, and should the footer name one or both?"
+          >Assess For Success LLC</Confirm
+        >
+      </p>
       <ul role="list">
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/privacy/#notice-of-privacy-practices">Notice of Privacy Practices</a></li>
         <li><a href="/accessibility/">Accessibility</a></li>
       </ul>
     </div>
@@ -131,6 +148,11 @@ const columns = [
     text-decoration-color: var(--white);
   }
 
+  /* Preview builds only: keep links readable inside a highlighted (yellow) unconfirmed detail. */
+  .site-footer :global(.confirm) a {
+    color: inherit;
+  }
+
   .site-footer :focus-visible {
     outline-color: var(--gold-400);
   }
@@ -150,6 +172,19 @@ const columns = [
   .footer-brand p {
     max-width: 30ch;
     color: #dccbe5;
+  }
+
+  .footer-brand .footer-license {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.9375rem;
+  }
+
+  .footer-license :global(.icon) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--gold-400);
   }
 
   .footer-title {
@@ -226,7 +261,8 @@ const columns = [
 
   .footer-bottom ul {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 
   @media (min-width: 64em) {

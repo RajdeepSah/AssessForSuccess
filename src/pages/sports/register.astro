@@ -7,12 +7,14 @@ import Field from '../../components/form/Field.astro';
 import FormShell from '../../components/form/FormShell.astro';
 import SelectField from '../../components/form/SelectField.astro';
 import { site } from '../../data/site';
-import { sports } from '../../data/sports';
+import { grades, seasonalSports, sports } from '../../data/sports';
+
+const sportOptions = [...sports, ...seasonalSports].map((s) => ({ value: s.id, label: s.name }));
 ---
 
 <Base
   title="Register for A4S Sports"
-  description="Register your child for an A4S Sports team, one-on-one skills training, or mentoring in Topeka. We'll call you to confirm details and pricing."
+  description="Register your child (grades 3–8) for an A4S Sports team, one-on-one training, or mentoring in Topeka. We'll call you to confirm details and pricing."
   ogImage="/og/sports.png"
   ogImageAlt="A4S Sports: teams, one-on-one training, and mentoring for youth in Topeka, Kansas"
   breadcrumbs={[
@@ -21,7 +23,7 @@ import { sports } from '../../data/sports';
   ]}
   theme="sports"
 >
-  <PageHeader title="Register for A4S Sports" eyebrow="Youth" crumbs={[{ label: 'A4S Sports', href: '/sports/' }]} current="Register" variant="sports">
+  <PageHeader title="Register for A4S Sports" eyebrow={`Youth · ${grades}`} crumbs={[{ label: 'A4S Sports', href: '/sports/' }]} current="Register" variant="sports">
     <p slot="lead">Fill this out and we'll call you to confirm details and pricing.</p>
   </PageHeader>
 
@@ -41,6 +43,7 @@ import { sports } from '../../data/sports';
             pattern="[0-9]{1,2}"
             maxlength={2}
             autocomplete="off"
+            hint="A4S Sports is for grades 3–8."
             error="Enter your child's age"
           />
           <ChoiceGroup
@@ -58,13 +61,13 @@ import { sports } from '../../data/sports';
             label="Which sport?"
             name="sport"
             showWhen="program=team,training"
-            options={[...sports.map((s) => ({ value: s.id, label: s.name })), { value: 'not-sure', label: 'Not sure yet' }]}
+            options={[...sportOptions, { value: 'not-sure', label: 'Not sure yet' }]}
           />
           <Field
             label="What skill would your child like to work on?"
             name="skill"
             showWhen="program=training"
-            hint="For example: shooting, passing, or footwork."
+            hint="For example: shooting or footwork in their sport, or speed, strength, and agility."
             maxlength={300}
           />
           <Field label="Questions or notes" name="notes" type="textarea" maxlength={1500} />

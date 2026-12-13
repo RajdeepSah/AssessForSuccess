@@ -15,3 +15,6 @@ Alternates for each scene are in the Higgsfield library.
 
 **Replacing them:** drop a real photo in with the same file name (landscape, at least 2000 px wide). Astro regenerates the
 AVIF/WebP sizes at build time. Only post photos of children with their parent or guardian's written consent.
+
+The client has said (Dec 2026) that photos from the Assess For Success Facebook page can be used. Parents sign A4S's
+photo-consent policy for media posting, but check that each photo you pick is covered before using it.

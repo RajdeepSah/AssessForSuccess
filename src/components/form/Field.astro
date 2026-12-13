@@ -46,6 +46,11 @@ const requiredMsg = error ?? (type === 'checkbox' ? `Please confirm: ${label}` :
           {required && <span class="req" aria-hidden="true"> *</span>}
         </span>
       </label>
+      {hint && (
+        <p class="hint" id={`${id}-hint`}>
+          {hint}
+        </p>
+      )}
       <p class="error" id={`${id}-error`} hidden />
     </div>
   ) : (

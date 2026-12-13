@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Confirm from '../components/Confirm.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Step from '../components/Step.astro';
@@ -12,26 +11,35 @@ import { service } from '../data/schema';
 import { site } from '../data/site';
 
 const description =
-  'Courts, including juvenile court, can refer adults and youth to Assess for Success in Topeka for assessments, treatment, and education, or contract for services.';
+  'All Kansas courts and agencies can refer adults and youth to Assess for Success in Topeka for assessments, treatment, and education. Same-day scheduling.';
 
 const referFor = [
   {
     icon: 'ClipboardCheck',
     title: 'Assessments',
-    href: '/behavioral-health/assessments/',
-    items: ['Mental health assessments', 'Substance use assessments', 'Court-ordered assessments for DUI, drug possession, and criminal damage cases'],
+    href: '/wellness-recovery/assessments/',
+    items: [
+      'Mental health assessments',
+      'Substance use assessments',
+      'Court-ordered assessments for DUI, drug possession, and criminal damage cases',
+      'In person or by video',
+    ],
   },
   {
     icon: 'MessagesSquare',
     title: 'Treatment',
-    href: '/behavioral-health/treatment/',
-    items: ['Individual therapy', 'Group therapy'],
+    href: '/wellness-recovery/treatment/',
+    items: [
+      'Individual and group therapy for mental health and substance use disorders',
+      'Level I outpatient (1 to 8 hours a week)',
+      'Level II intensive outpatient (9 to 15 hours a week)',
+    ],
   },
   {
     icon: 'BookOpen',
     title: 'Education',
-    href: '/behavioral-health/education/',
-    items: ['Alcohol and drug education', 'Anger education'],
+    href: '/wellness-recovery/education/',
+    items: ['Alcohol and drug education (8 hours; qualifies as ADIS)', 'Anger management (8-hour increments or hour by hour)'],
   },
 ];
 ---
@@ -44,8 +52,8 @@ const referFor = [
 >
   <PageHeader title="For courts and referral partners" eyebrow="Courts & Referrals" crumbs={[]} current="Courts & Referrals">
     <p slot="lead">
-      Courts, including juvenile court, can refer adults and young people to Assess for Success for assessments, treatment, and
-      education, and can contract with us for services.
+      All courts and agencies in the state of Kansas, including juvenile court, are welcome to refer adults and young people to Assess for
+      Success for assessments, treatment, and education. Courts can also contract with us for services.
     </p>
     <Fragment slot="actions">
       <a class="btn btn--primary" href={site.phone.href}><Icon name="Phone" size={20} /> Call {site.phone.display}</a>
@@ -91,28 +99,58 @@ const referFor = [
       </div>
       <Steps layout="grid">
         <Step title="Contact us">
-          <p>Call <a href={site.phone.href}>{site.phone.display}</a> or send a referral inquiry below.</p>
-          <p><Confirm note="Preferred way to receive referral paperwork (fax (785) 338-8907?)" /></p>
+          <p>
+            Call <a href={site.phone.href}>{site.phone.display}</a> or email <a class="email" href={`mailto:${site.email}`}>{site.email}</a>.
+            You can also send a referral inquiry below.
+          </p>
         </Step>
-        <Step title="We schedule the assessment">
-          <p><Confirm note="Who contacts the person to schedule, and how soon">We reach out to schedule the person's assessment.</Confirm></p>
+        <Step title="We schedule the appointment">
+          <p>Appointments are scheduled the same day we're contacted. A partial payment secures the appointment time.</p>
         </Step>
         <Step title="Assessment and recommendation">
-          <p>Depending on the assessment, we may recommend treatment, education, or both.</p>
+          <p>
+            The assessment takes about an hour (no more than two), in person or by video. Depending on the results, we may recommend
+            treatment, education, or both.
+          </p>
         </Step>
         <Step title="Keeping you informed">
-          <p><Confirm note="What is reported back to the referring court, and with which signed release" /></p>
+          <p>
+            We report recommendations back to the referring court or agency. The person signs a written consent for release of
+            information, and we send the assessment by email or fax. Completion letters are also released with signed consent.
+          </p>
         </Step>
       </Steps>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="contracts-title">
-    <div class="container contracts">
-      <h2 id="contracts-title">Contracts</h2>
-      <div class="prose">
-        <p class="lead">Courts can contract with Assess for Success for services.</p>
-        <p>Contract pricing is discussed directly with each court. Call <a href={site.phone.href}>{site.phone.display}</a> to talk about your court's needs.</p>
+  <section class="section" aria-label="Licensing and contracts">
+    <div class="container grid grid--2">
+      <div class="card">
+        <span class="icon-tile"><Icon name="ShieldCheck" size={24} /></span>
+        <h2 id="licensing-title" class="card-heading">Licensing</h2>
+        <p>
+          Licensed by the {site.licensing.body} ({site.licensing.abbr}), and serving the community since {site.servingSince}. Licensed
+          for:
+        </p>
+        <ul class="checks" role="list">
+          {
+            site.licensing.programs.map((program) => (
+              <li>
+                <Icon name="Check" size={18} />
+                <span>{program}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon-tile"><Icon name="FileSignature" size={24} /></span>
+        <h2 id="contracts-title" class="card-heading">Contracts</h2>
+        <p>Courts can contract with Assess for Success for services.</p>
+        <p>
+          Contract pricing is discussed directly with each court. Call <a href={site.phone.href}>{site.phone.display}</a> to talk about
+          your court's needs.
+        </p>
       </div>
     </div>
   </section>
@@ -128,7 +166,6 @@ const referFor = [
         </p>
         <ul class="direct" role="list">
           <li><Icon name="Phone" size={18} /> <a href={site.phone.href}>{site.phone.display}</a></li>
-          <li><Icon name="Printer" size={18} /> Fax {site.fax.display}</li>
           <li><Icon name="Mail" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
@@ -150,7 +187,7 @@ const referFor = [
               { value: 'Court-ordered assessment', label: 'Court-ordered assessment (DUI, drug possession, criminal damage)' },
               { value: 'Treatment', label: 'Treatment (individual or group therapy)' },
               { value: 'Alcohol and drug education', label: 'Alcohol and drug education' },
-              { value: 'Anger education', label: 'Anger education' },
+              { value: 'Anger management', label: 'Anger management' },
               { value: 'Contract for services', label: 'Contracting for services' },
               { value: 'Not sure', label: 'Not sure yet' },
             ]}
@@ -197,15 +234,17 @@ const referFor = [
     color: var(--plum-700);
   }
 
-  .contracts {
-    display: grid;
-    gap: 1rem 3rem;
+  .card-heading {
+    margin-bottom: 0.5rem;
+    font-size: var(--step-2);
   }
 
-  @media (min-width: 56em) {
-    .contracts {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
+  .card .checks {
+    margin-top: 0.25rem;
+  }
+
+  .email {
+    overflow-wrap: anywhere;
   }
 
   .form-layout {

@@ -1,38 +1,47 @@
 ---
+// About the business itself. The client asked that the site give the business its own identity,
+// with as little emphasis on them personally as possible: no owner name, photo, or bio.
 import Base from '../layouts/Base.astro';
-import Confirm from '../components/Confirm.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import Monogram from '../components/Monogram.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import WholePerson from '../components/WholePerson.astro';
+import { site } from '../data/site';
 ---
 
 <Base
   title="About Assess for Success"
-  description="Assess for Success provides behavioral health care for adults and youth, and A4S Sports for young people, in Topeka, Kansas."
+  description="Assess for Success is a wellness and recovery center in Topeka, Kansas, licensed by KDADS and serving the community since 2013."
   breadcrumbs={[{ label: 'About', href: '/about/' }]}
 >
   <PageHeader title="About Assess for Success" crumbs={[]} current="About">
     <p slot="lead">
-      Assess for Success provides behavioral health care for adults and youth, and runs A4S Sports for young people, in Topeka,
-      Kansas.
+      Assess for Success is a wellness and recovery center in Topeka, Kansas. We treat mental health and substance use disorders with a
+      holistic approach: physical, mental, social, and spiritual wellness.
     </p>
   </PageHeader>
 
-  <section class="section" aria-labelledby="who-title">
-    <div class="container who">
-      <div class="portrait" aria-hidden="true">
-        <Monogram class="portrait-mark" />
-        <span class="portrait-note">Photo coming soon</span>
-      </div>
-      <div class="prose">
-        <h2 id="who-title">Who we are</h2>
-        <p><Confirm note="Counselor/owner name, role, and a photo" /></p>
-        <p><Confirm note="Credentials and licensure (licensing body and license number)" /></p>
-        <p><Confirm note="Short bio: background and experience serving Topeka" /></p>
-      </div>
+  <section class="section" aria-labelledby="glance-title">
+    <div class="container">
+      <h2 id="glance-title" class="visually-hidden">At a glance</h2>
+      <ul class="grid grid--3 glance" role="list">
+        <li class="card">
+          <span class="icon-tile"><Icon name="History" size={24} /></span>
+          <p class="glance-big">Since {site.servingSince}</p>
+          <p class="muted">Serving the community</p>
+        </li>
+        <li class="card">
+          <span class="icon-tile"><Icon name="ShieldCheck" size={24} /></span>
+          <p class="glance-big">Licensed by {site.licensing.abbr}</p>
+          <p class="muted">The {site.licensing.body}</p>
+        </li>
+        <li class="card">
+          <span class="icon-tile"><Icon name="Users" size={24} /></span>
+          <p class="glance-big">Adults and youth</p>
+          <p class="muted">Assessments, treatment, and education</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -41,36 +50,42 @@ import WholePerson from '../components/WholePerson.astro';
       <WholePerson variant="compact" />
       <div class="prose">
         <h2 id="approach-title">Our approach</h2>
-        <p class="lead">In counseling, we consider your physical, mental, social, and spiritual well-being.</p>
-        <a class="link-arrow" href="/behavioral-health/treatment/#whole-person">How we approach treatment <Icon name="ArrowRight" size={18} /></a>
+        <p class="lead">We look at the whole person: physical, mental, social, and spiritual wellness.</p>
+        <p>
+          Our individual and group therapy addresses both mental health and substance use disorders, so it's a good fit for people with a
+          dual diagnosis.
+        </p>
+        <a class="link-arrow" href="/wellness-recovery/treatment/#whole-person">How we approach treatment <Icon name="ArrowRight" size={18} /></a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="programs-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="programs-title">One organization, two programs</h2>
-      </div>
-      <div class="grid grid--2">
-        <ServiceCard title="Behavioral Health Care" href="/behavioral-health/" icon="HeartHandshake" cta="Explore Behavioral Health Care">
-          <p>For adults and youth: assessments, treatment for substance use disorders, and alcohol, drug, and anger education.</p>
-        </ServiceCard>
-        <ServiceCard title="A4S Sports" href="/sports/" icon="Trophy" cta="Explore A4S Sports">
-          <p>For youth: teams, one-on-one skills training, and mentoring.</p>
-        </ServiceCard>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight section--white" aria-labelledby="licensing-title">
+  <section class="section" aria-labelledby="licensing-title">
     <div class="container prose">
       <h2 id="licensing-title">Licensing</h2>
-      <p>
-        <Confirm
-          note="Agency licensing details. The old site listed licensure for early intervention/interim services, outpatient, intensive outpatient, counseling treatment, and alcohol and drug assessment and referral"
-        />
-      </p>
+      <p>Assess for Success is licensed by the {site.licensing.body} ({site.licensing.abbr}) for:</p>
+      <ul>
+        {site.licensing.programs.map((program) => <li>{program}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="programs-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="programs-title">What we offer</h2>
+      </div>
+      <div class="grid grid--2">
+        <ServiceCard title="Wellness & Recovery" href="/wellness-recovery/" icon="HeartHandshake" cta="Explore Wellness & Recovery">
+          <p>
+            For adults and youth: assessments, treatment for mental health and substance use disorders, alcohol and drug education, and
+            anger management.
+          </p>
+        </ServiceCard>
+        <ServiceCard title="A4S Sports" href="/sports/" icon="Trophy" cta="Explore A4S Sports">
+          <p>For grades 3–8: teams, one-on-one training, and mentoring, with mental performance training included.</p>
+        </ServiceCard>
+      </div>
     </div>
   </section>
 
@@ -78,47 +93,22 @@ import WholePerson from '../components/WholePerson.astro';
 </Base>
 
 <style>
-  .who {
-    display: grid;
-    gap: 2.5rem;
-    align-items: center;
+  .glance {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  @media (min-width: 56em) {
-    .who {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 4rem;
-    }
+  .glance-big {
+    margin: 0 0 0.25rem;
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
   }
 
-  .portrait {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
-    max-width: 26rem;
-    border-radius: var(--radius);
-    background: linear-gradient(160deg, var(--plum-50), var(--plum-100));
-    overflow: hidden;
-  }
-
-  :global(.portrait-mark) {
-    height: 62%;
-    width: auto;
-    color: var(--plum-700);
-    opacity: 0.18;
-  }
-
-  .portrait-note {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 999px;
-    background: var(--white);
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 650;
+  .glance .muted {
+    margin: 0;
   }
 
   .approach {
