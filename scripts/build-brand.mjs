@@ -2,14 +2,11 @@
 // and social-share images from it.
 //
 // Sources:
-//   design/legacy-site-assets/  original files from a4stopeka.com
-//     logo1.png              108x60 raster logo (the reference we match)
-//     safari-pinned-tab.svg  vector trace of the A4S monogram
-//   design/fonts/             Roboto Condensed (closest match to the wordmark),
-//                             Figtree and Barlow Condensed (site typefaces)
+//   design/brand/monogram.svg  the A4S monogram master: the 4S letters (#letters) and four stars (#stars)
+//   design/fonts/              Roboto Condensed (the wordmark),
+//                              Figtree and Barlow Condensed (site typefaces)
 //
-// Usage:  node scripts/build-brand.mjs [--compare <out.png>]
-// The rebuilt logo is a stand-in until the client supplies the original vector file.
+// Usage:  node scripts/build-brand.mjs  (or npm run brand)
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -138,33 +135,44 @@ const gradient = (id) =>
 
 // ---------------------------------------------------------------- monogram
 
-const traceSvg = await fs.readFile(at('design/legacy-site-assets/safari-pinned-tab.svg'), 'utf8');
-const traceD = [...traceSvg.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]).join(' ');
-const tb = await alphaBBox(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000" viewBox="0 0 100 100"><path d="${traceD}"/></svg>`, 2000);
-const unit = tb.w / 100;
-const mark = { x: tb.x1 / unit, y: tb.y1 / unit, w: (tb.x2 - tb.x1) / unit, h: (tb.y2 - tb.y1) / unit };
+const monogramSvg = await fs.readFile(at('design/brand/monogram.svg'), 'utf8');
+const pathOf = (id) => monogramSvg.match(new RegExp(`id="${id}" d="([^"]+)"`))[1];
+const lettersD = pathOf('letters');
+const markD = `${lettersD} ${pathOf('stars')}`;
+
+/** Ink box of path data drawn in the master's 100x100 space, in master units. */
+async function inkBox(d) {
+  const b = await alphaBBox(`<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000" viewBox="0 0 100 100"><path d="${d}"/></svg>`, 2000);
+  const unit = b.w / 100;
+  return { x: b.x1 / unit, y: b.y1 / unit, w: (b.x2 - b.x1) / unit, h: (b.y2 - b.y1) / unit };
+}
+const mark = await inkBox(markD);
+const letters = await inkBox(lettersD);
 const markViewBox = `${mark.x.toFixed(2)} ${mark.y.toFixed(2)} ${mark.w.toFixed(2)} ${mark.h.toFixed(2)}`;
 
-// ---------------------------------------------------------------- logo (10x the original 108x60 grid)
+// ---------------------------------------------------------------- logo (600 units tall)
 
 const roboto = await loadFont('roboto-condensed-600.woff');
-// Ink boxes measured from logo1.png: ASSESS (36,0)-(95,13), FOR (36,15)-(53,22), SUCCESS (36,24)-(107,37), mark (0,0)-(39,59)
-const wASSESS = fitText(roboto, 'ASSESS', 360, 0, 140);
-const wFOR = fitText(roboto, 'FOR', 360, 150, 80);
-const wSUCCESS = fitText(roboto, 'SUCCESS', 360, 240, 140);
 const ms = 600 / mark.h; // monogram scaled to the full logo height
+// The wordmark starts this far right of the 4's leftmost point. The stars reach further left than
+// the 4, so the canvas starts at the leftmost star and the wordmark is placed from the 4.
+const WORD_GAP = 242.72;
+const wordX = (letters.x - mark.x) * ms + WORD_GAP;
+const wASSESS = fitText(roboto, 'ASSESS', wordX, 0, 140);
+const wFOR = fitText(roboto, 'FOR', wordX, 150, 80);
+const wSUCCESS = fitText(roboto, 'SUCCESS', wordX, 240, 140);
 const markTransform = `matrix(${ms.toFixed(4)} 0 0 ${ms.toFixed(4)} ${(-mark.x * ms).toFixed(2)} ${(-mark.y * ms).toFixed(2)})`;
 const logoW = Math.ceil(Math.max(wSUCCESS.bb.x2, wASSESS.bb.x2, mark.w * ms));
 
 function logoSvg({ id, markFill, word, forFill, title = 'Assess for Success' }) {
   const defs = markFill === 'gradient' ? `<defs>${gradient(id)}</defs>` : '';
   const mf = markFill === 'gradient' ? `url(#${id})` : markFill;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logoW} 600" width="${logoW}" height="600" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${title}</title>${defs}<path fill="${mf}" transform="${markTransform}" d="${traceD}"/><path fill="${word}" d="${wASSESS.d}${wSUCCESS.d}"/><path fill="${forFill}" d="${wFOR.d}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logoW} 600" width="${logoW}" height="600" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${title}</title>${defs}<path fill="${mf}" transform="${markTransform}" d="${markD}"/><path fill="${word}" d="${wASSESS.d}${wSUCCESS.d}"/><path fill="${forFill}" d="${wFOR.d}"/></svg>`;
 }
 
 const logo = logoSvg({ id: 'a4s-logo', markFill: 'gradient', word: C.charcoal, forFill: C.plumTop });
 const logoReversed = logoSvg({ id: 'a4s-logo-rev', markFill: C.white, word: C.white, forFill: C.lavender });
-const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markViewBox}" role="img" aria-labelledby="a4s-mark-t"><title id="a4s-mark-t">A4S</title><defs>${gradient('a4s-mark')}</defs><path fill="url(#a4s-mark)" d="${traceD}"/></svg>`;
+const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markViewBox}" role="img" aria-labelledby="a4s-mark-t"><title id="a4s-mark-t">A4S</title><defs>${gradient('a4s-mark')}</defs><path fill="url(#a4s-mark)" d="${markD}"/></svg>`;
 
 await fs.mkdir(at('src/assets/brand'), { recursive: true });
 await fs.writeFile(at('src/assets/brand/logo.svg'), logo);
@@ -172,9 +180,9 @@ await fs.writeFile(at('src/assets/brand/logo-reversed.svg'), logoReversed);
 await fs.writeFile(at('src/assets/brand/mark.svg'), markSvg);
 await fs.writeFile(
   at('src/data/brand.ts'),
-  `// Generated by scripts/build-brand.mjs: the A4S monogram traced from the original logo.\n` +
+  `// Generated by scripts/build-brand.mjs: the A4S monogram from design/brand/monogram.svg.\n` +
     `export const MARK_VIEWBOX = '${markViewBox}';\n` +
-    `export const MARK_PATH = '${traceD}';\n` +
+    `export const MARK_PATH = '${markD}';\n` +
     `export const LOGO_SIZE = { width: ${logoW}, height: 600 } as const;\n`,
 );
 
@@ -184,7 +192,7 @@ const pad = mark.h * 0.06;
 const sq = mark.h + pad * 2;
 const sqX = mark.x + mark.w / 2 - sq / 2;
 const sqY = mark.y - pad;
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sqX.toFixed(2)} ${sqY.toFixed(2)} ${sq.toFixed(2)} ${sq.toFixed(2)}"><defs>${gradient('g')}</defs><style>@media (prefers-color-scheme: dark){path{fill:#E9C9F2}}</style><path fill="url(#g)" d="${traceD}"/></svg>`;
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sqX.toFixed(2)} ${sqY.toFixed(2)} ${sq.toFixed(2)} ${sq.toFixed(2)}"><defs>${gradient('g')}</defs><style>@media (prefers-color-scheme: dark){path{fill:#E9C9F2}}</style><path fill="url(#g)" d="${markD}"/></svg>`;
 await fs.writeFile(at('public/favicon.svg'), faviconSvg);
 
 const tile = async (size, scale, bg) => {
@@ -240,7 +248,7 @@ function ogDefault() {
   const sub = line(fig500, 'Courts, including juvenile court, can refer  ·  (785) 338-8900', 30, 80, 500);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${C.paper}"/>
-<g opacity="0.07" transform="translate(860 -40) scale(${720 / mark.h}) translate(${-mark.x} ${-mark.y})"><path fill="${C.plum}" d="${traceD}"/></g>
+<g opacity="0.07" transform="translate(860 -40) scale(${720 / mark.h}) translate(${-mark.x} ${-mark.y})"><path fill="${C.plum}" d="${markD}"/></g>
 ${placeLogo(80, 72, 168)}
 <path fill="${C.ink}" d="${h1.d}${h2.d}"/>
 <path fill="${C.muted}" d="${sub.d}"/>
@@ -254,7 +262,7 @@ function ogSports() {
   const sub = line(fig500, 'Youth sports from Assess for Success  ·  Topeka, Kansas', 30, 80, 512);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${C.paper}"/>
-<g opacity="0.16" transform="translate(860 -40) scale(${720 / mark.h}) translate(${-mark.x} ${-mark.y})"><path fill="${C.gold}" d="${traceD}"/></g>
+<g opacity="0.16" transform="translate(860 -40) scale(${720 / mark.h}) translate(${-mark.x} ${-mark.y})"><path fill="${C.gold}" d="${markD}"/></g>
 ${placeLogo(80, 64, 120)}
 <path fill="${C.plum}" d="${title.d}"/>
 <path fill="${C.ink}" d="${h2.d}"/>
@@ -267,36 +275,7 @@ await fs.mkdir(at('public/og'), { recursive: true });
 await sharp(Buffer.from(ogDefault())).png().toFile(at('public/og/default.png'));
 await sharp(Buffer.from(ogSports())).png().toFile(at('public/og/sports.png'));
 
-// ---------------------------------------------------------------- fidelity check vs the original
+// ---------------------------------------------------------------- summary
 
-const ref = await sharp(at('design/legacy-site-assets/logo1.png')).flatten({ background: '#ffffff' }).raw().toBuffer({ resolveWithObject: true });
-const W = ref.info.width, H = ref.info.height;
-const viewW = 1080; // the original's 108px grid at 10x
-const cmpSvg = logo.replace(/viewBox="[^"]*" width="\d+" height="600"/, `viewBox="0 0 ${viewW} 600" width="${W}" height="${H}"`);
-const mine = await sharp(Buffer.from(cmpSvg)).flatten({ background: '#ffffff' }).raw().toBuffer({ resolveWithObject: true });
-let diff = 0;
-for (let i = 0; i < ref.data.length; i++) diff += Math.abs(ref.data[i] - mine.data[i]);
-const mae = diff / ref.data.length;
-console.log(`monogram trace bbox: ${markViewBox} (rendered ${(mark.w * ms).toFixed(0)}x600; original 400x600)`);
-console.log(`logo width: ${logoW} (original grid 1080)`);
-console.log(`pixel MAE vs logo1.png: ${mae.toFixed(2)} / 255`);
-
-const cmpIdx = process.argv.indexOf('--compare');
-if (cmpIdx > -1) {
-  const out = process.argv[cmpIdx + 1];
-  const S = 8;
-  const a = await sharp(at('design/legacy-site-assets/logo1.png')).flatten({ background: '#ffffff' }).resize(W * S, H * S, { kernel: 'nearest' }).png().toBuffer();
-  const b = await sharp(Buffer.from(cmpSvg.replace(`width="${W}" height="${H}"`, `width="${W * S}" height="${H * S}"`))).flatten({ background: '#ffffff' }).png().toBuffer();
-  const overlay = await sharp(Buffer.from(cmpSvg.replace(`width="${W}" height="${H}"`, `width="${W * S}" height="${H * S}"`).replace(/fill="[^"]*"/g, 'fill="rgba(255,0,0,0.45)"').replace(/<defs>.*?<\/defs>/, ''))).png().toBuffer();
-  const gap = 24;
-  await sharp({ create: { width: W * S * 3 + gap * 2, height: H * S, channels: 3, background: '#ffffff' } })
-    .composite([
-      { input: a, left: 0, top: 0 },
-      { input: b, left: W * S + gap, top: 0 },
-      { input: a, left: (W * S + gap) * 2, top: 0 },
-      { input: overlay, left: (W * S + gap) * 2, top: 0 },
-    ])
-    .png()
-    .toFile(out);
-  console.log('comparison written to', out);
-}
+console.log(`monogram ink box: ${markViewBox} (4S letters start at x=${letters.x.toFixed(2)})`);
+console.log(`logo: ${logoW}x600, monogram ${(mark.w * ms).toFixed(0)}x600, wordmark from x=${wordX.toFixed(1)}`);
